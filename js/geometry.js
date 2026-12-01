@@ -28,3 +28,32 @@ function trianglePoints(angleA, angleB, angleC) {
 
   return { a: pointA, b: pointB, c: pointC };
 }
+
+// find the value of x so the diagram can be drawn to scale
+// values is what the user typed, like ["40", "75", "x"]
+// total is what all the angles add up to, like 180
+function solveForUnknown(values, total) {
+  let unknownIndex = -1;
+  let knownSum = 0;
+
+  // find which box has x and add up the other angles
+  for (let i = 0; i < values.length; i++) {
+    if (values[i] === "x" || values[i] === "X") {
+      unknownIndex = i;
+    } else {
+      knownSum = knownSum + Number(values[i]);
+    }
+  }
+
+  // make a list of real numbers, with x replaced by its value
+  let angles = [];
+  for (let i = 0; i < values.length; i++) {
+    if (i === unknownIndex) {
+      angles.push(total - knownSum);
+    } else {
+      angles.push(Number(values[i]));
+    }
+  }
+
+  return { angles: angles, unknownIndex: unknownIndex };
+}
