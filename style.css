@@ -29,6 +29,11 @@ input {
   width: 80px;
 }
 
+#error {
+  color: #c0392b;
+  font-weight: bold;
+}
+
 #diagram {
   border: 1px solid #ccc;
   margin-top: 20px;

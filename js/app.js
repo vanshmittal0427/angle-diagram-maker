@@ -2,6 +2,7 @@ let form = document.getElementById("diagram-form");
 let typeSelect = document.getElementById("diagram-type");
 let thirdAngleLabel = document.getElementById("angle-3-label");
 let diagramBox = document.getElementById("diagram");
+let errorText = document.getElementById("error");
 
 // known angles show the number, the unknown angle shows x
 function makeLabels(angles, unknownIndex) {
@@ -41,13 +42,22 @@ function generateDiagram() {
     values.push(document.getElementById("angle-3").value.trim());
   }
 
-  let result = solveForUnknown(values, total);
-  let labels = makeLabels(result.angles, result.unknownIndex);
+  // try runs the code, catch runs if solveForUnknown throws an error
+  try {
+    let result = solveForUnknown(values, total);
+    let labels = makeLabels(result.angles, result.unknownIndex);
 
-  if (type === "triangle") {
-    diagramBox.innerHTML = triangleSvg(result.angles, labels);
-  } else {
-    diagramBox.innerHTML = anglePairSvg(result.angles, labels);
+    if (type === "triangle") {
+      diagramBox.innerHTML = triangleSvg(result.angles, labels);
+    } else {
+      diagramBox.innerHTML = anglePairSvg(result.angles, labels);
+    }
+
+    errorText.textContent = "";
+  } catch (error) {
+    // clear the old diagram so it does not look like it matches the new numbers
+    diagramBox.innerHTML = "";
+    errorText.textContent = error.message;
   }
 }
 

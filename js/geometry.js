@@ -32,17 +32,44 @@ function trianglePoints(angleA, angleB, angleC) {
 // find the value of x so the diagram can be drawn to scale
 // values is what the user typed, like ["40", "75", "x"]
 // total is what all the angles add up to, like 180
+// throw stops the function and sends the message to the catch in app.js
 function solveForUnknown(values, total) {
   let unknownIndex = -1;
+  let unknownCount = 0;
   let knownSum = 0;
 
-  // find which box has x and add up the other angles
+  // check every box, find x, and add up the other angles
   for (let i = 0; i < values.length; i++) {
-    if (values[i] === "x" || values[i] === "X") {
-      unknownIndex = i;
-    } else {
-      knownSum = knownSum + Number(values[i]);
+    let value = values[i];
+
+    if (value === "") {
+      throw new Error("Fill in every angle. Type x for the unknown one.");
     }
+
+    if (value === "x" || value === "X") {
+      unknownIndex = i;
+      unknownCount = unknownCount + 1;
+    } else {
+      let number = Number(value);
+
+      // Number() gives NaN when the text is not a number
+      if (isNaN(number)) {
+        throw new Error(value + " is not a number.");
+      }
+      if (number <= 0) {
+        throw new Error("Angles have to be bigger than 0.");
+      }
+
+      knownSum = knownSum + number;
+    }
+  }
+
+  if (unknownCount !== 1) {
+    throw new Error("Exactly one angle should be x. You have " + unknownCount + ".");
+  }
+
+  if (knownSum >= total) {
+    throw new Error("The known angles add up to " + knownSum + "°. They need to add up to less than " + total + "° so x has room.");
   }
 
   // make a list of real numbers, with x replaced by its value
