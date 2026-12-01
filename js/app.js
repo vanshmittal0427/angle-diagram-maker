@@ -4,15 +4,23 @@ let thirdAngleLabel = document.getElementById("angle-3-label");
 let diagramBox = document.getElementById("diagram");
 let errorText = document.getElementById("error");
 let downloadButton = document.getElementById("download");
+let answerCheckbox = document.getElementById("show-answer");
 
 // known angles show the number, the unknown angle shows x
-function makeLabels(angles, unknownIndex) {
+// for an answer key the unknown angle shows its answer in red instead
+// i tried "x = 65°" first but it was too wide and ran into the sides
+function makeLabels(angles, unknownIndex, showAnswer) {
   let labels = [];
   for (let i = 0; i < angles.length; i++) {
-    if (i === unknownIndex) {
-      labels.push("x");
-    } else {
+    if (i !== unknownIndex) {
       labels.push(angles[i] + "°");
+    } else if (showAnswer) {
+      // round to 2 decimals because 180 - 33.3 - 33.3 gives 113.39999
+      let answer = Math.round(angles[i] * 100) / 100;
+      // tspan lets part of the svg text have its own color
+      labels.push('<tspan fill="#c0392b">' + answer + '°</tspan>');
+    } else {
+      labels.push("x");
     }
   }
   return labels;
@@ -46,7 +54,7 @@ function generateDiagram() {
   // try runs the code, catch runs if solveForUnknown throws an error
   try {
     let result = solveForUnknown(values, total);
-    let labels = makeLabels(result.angles, result.unknownIndex);
+    let labels = makeLabels(result.angles, result.unknownIndex, answerCheckbox.checked);
 
     if (type === "triangle") {
       diagramBox.innerHTML = triangleSvg(result.angles, labels);
@@ -80,7 +88,12 @@ function handleDownload() {
   // make a hidden link to the file and click it to start the download
   let link = document.createElement("a");
   link.href = URL.createObjectURL(file);
-  link.download = typeSelect.value + "-diagram.svg";
+  // use a different name for the answer key so it does not replace the student version
+  if (answerCheckbox.checked) {
+    link.download = typeSelect.value + "-answer-key.svg";
+  } else {
+    link.download = typeSelect.value + "-diagram.svg";
+  }
   link.click();
 
   // free up the memory used by the file
@@ -90,4 +103,6 @@ function handleDownload() {
 typeSelect.addEventListener("change", updateInputs);
 form.addEventListener("submit", handleGenerate);
 downloadButton.addEventListener("click", handleDownload);
+// redraw right away when the box is checked or unchecked
+answerCheckbox.addEventListener("change", generateDiagram);
 updateInputs();
