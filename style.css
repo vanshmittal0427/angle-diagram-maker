@@ -29,6 +29,17 @@ input {
   width: 80px;
 }
 
+label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+}
+
+label.checkbox input {
+  width: auto;
+}
+
 #error {
   color: #c0392b;
   font-weight: bold;
