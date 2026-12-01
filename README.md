@@ -89,4 +89,4 @@ explorer.exe index.html  # Windows / WSL
 
 ## Demo
 
-[Video walkthrough](VIDEO_LINK_HERE)
+[Video walkthrough](https://www.youtube.com/playlist?list=PLQNNiPrD2gx8)
