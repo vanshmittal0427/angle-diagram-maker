@@ -1,0 +1,11 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+#diagram {
+  border: 1px solid #ccc;
+  margin-top: 20px;
+}
