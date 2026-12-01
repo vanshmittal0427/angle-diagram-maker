@@ -1,5 +1,6 @@
 const ARC_RADIUS = 35;
 const LABEL_DISTANCE = 55;
+const MAX_LABEL_DISTANCE = 95;
 const PADDING = 50;
 
 // svg y goes down but math y goes up, so flip y
@@ -28,7 +29,21 @@ function arcSvg(corner, startAngle, size, radius) {
 // the text for an angle, placed in the middle of the angle
 function labelSvg(corner, startAngle, size, text) {
   let middleAngle = startAngle + size / 2;
-  let spot = toSvgPoint(pointAt(corner, middleAngle, LABEL_DISTANCE));
+
+  // in a thin angle the two sides are close together, so the label touches them
+  // moving the label farther out gives it room because the sides spread apart
+  let distance = LABEL_DISTANCE;
+  let roomNeeded = 14 / Math.sin(toRadians(size / 2));
+  if (roomNeeded > distance) {
+    distance = roomNeeded;
+  }
+
+  // but not too far, or tiny angles push the label across the whole shape
+  if (distance > MAX_LABEL_DISTANCE) {
+    distance = MAX_LABEL_DISTANCE;
+  }
+
+  let spot = toSvgPoint(pointAt(corner, middleAngle, distance));
   return `<text x="${spot.x}" y="${spot.y}" font-size="20" font-family="Arial" text-anchor="middle" dominant-baseline="middle">${text}</text>`;
 }
 
