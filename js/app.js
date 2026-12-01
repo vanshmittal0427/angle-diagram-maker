@@ -1,4 +1,6 @@
 let form = document.getElementById("diagram-form");
+let typeSelect = document.getElementById("diagram-type");
+let thirdAngleLabel = document.getElementById("angle-3-label");
 let diagramBox = document.getElementById("diagram");
 
 // known angles show the number, the unknown angle shows x
@@ -14,15 +16,39 @@ function makeLabels(angles, unknownIndex) {
   return labels;
 }
 
+// angle pairs only need 2 boxes, so hide the 3rd box for them
+function updateInputs() {
+  if (typeSelect.value === "triangle") {
+    thirdAngleLabel.hidden = false;
+  } else {
+    thirdAngleLabel.hidden = true;
+  }
+}
+
 function generateDiagram() {
+  let type = typeSelect.value;
+
+  // complementary angles add to 90, the others add to 180
+  let total = 180;
+  if (type === "complementary") {
+    total = 90;
+  }
+
   let values = [];
   values.push(document.getElementById("angle-1").value.trim());
   values.push(document.getElementById("angle-2").value.trim());
-  values.push(document.getElementById("angle-3").value.trim());
+  if (type === "triangle") {
+    values.push(document.getElementById("angle-3").value.trim());
+  }
 
-  let result = solveForUnknown(values, 180);
+  let result = solveForUnknown(values, total);
   let labels = makeLabels(result.angles, result.unknownIndex);
-  diagramBox.innerHTML = triangleSvg(result.angles, labels);
+
+  if (type === "triangle") {
+    diagramBox.innerHTML = triangleSvg(result.angles, labels);
+  } else {
+    diagramBox.innerHTML = anglePairSvg(result.angles, labels);
+  }
 }
 
 function handleGenerate(event) {
@@ -31,4 +57,6 @@ function handleGenerate(event) {
   generateDiagram();
 }
 
+typeSelect.addEventListener("change", updateInputs);
 form.addEventListener("submit", handleGenerate);
+updateInputs();

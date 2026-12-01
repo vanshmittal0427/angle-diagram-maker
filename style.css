@@ -33,3 +33,8 @@ input {
   border: 1px solid #ccc;
   margin-top: 20px;
 }
+
+/* without this the hidden box still shows because of display: flex */
+[hidden] {
+  display: none !important;
+}

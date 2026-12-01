@@ -101,3 +101,29 @@ function triangleSvg(angles, labels) {
 
   return wrapSvg(shapes, [a, b, c]);
 }
+
+// supplementary and complementary angles use the same drawing
+// two outer lines and one line in the middle that splits them
+// total 180 makes the outer lines a straight line, total 90 makes an L
+function anglePairSvg(angles, labels) {
+  let firstAngle = angles[0];
+  let secondAngle = angles[1];
+  let total = firstAngle + secondAngle;
+  let lineLength = 200;
+
+  let corner = { x: 0, y: 0 };
+  let rightEnd = pointAt(corner, 0, lineLength);
+  let middleEnd = pointAt(corner, firstAngle, lineLength);
+  let leftEnd = pointAt(corner, total, lineLength);
+
+  let shapes = "";
+  shapes = shapes + lineSvg(corner, rightEnd);
+  shapes = shapes + lineSvg(corner, middleEnd);
+  shapes = shapes + lineSvg(corner, leftEnd);
+
+  // the two arcs need different sizes or they look like one big arc
+  shapes = shapes + angleMarkSvg(corner, 0, firstAngle, labels[0], ARC_RADIUS);
+  shapes = shapes + angleMarkSvg(corner, firstAngle, secondAngle, labels[1], ARC_RADIUS + 12);
+
+  return wrapSvg(shapes, [corner, rightEnd, middleEnd, leftEnd]);
+}
