@@ -36,7 +36,7 @@ input {
 
 #diagram {
   border: 1px solid #ccc;
-  margin-top: 20px;
+  margin: 20px 0 12px;
 }
 
 /* without this the hidden box still shows because of display: flex */

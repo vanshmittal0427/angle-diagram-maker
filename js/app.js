@@ -3,6 +3,7 @@ let typeSelect = document.getElementById("diagram-type");
 let thirdAngleLabel = document.getElementById("angle-3-label");
 let diagramBox = document.getElementById("diagram");
 let errorText = document.getElementById("error");
+let downloadButton = document.getElementById("download");
 
 // known angles show the number, the unknown angle shows x
 function makeLabels(angles, unknownIndex) {
@@ -54,10 +55,12 @@ function generateDiagram() {
     }
 
     errorText.textContent = "";
+    downloadButton.disabled = false;
   } catch (error) {
     // clear the old diagram so it does not look like it matches the new numbers
     diagramBox.innerHTML = "";
     errorText.textContent = error.message;
+    downloadButton.disabled = true;
   }
 }
 
@@ -67,6 +70,24 @@ function handleGenerate(event) {
   generateDiagram();
 }
 
+// the diagram is already svg text, so downloading just saves that text as a file
+function handleDownload() {
+  let svgText = diagramBox.innerHTML;
+
+  // a blob is a file stored in the browser's memory
+  let file = new Blob([svgText], { type: "image/svg+xml" });
+
+  // make a hidden link to the file and click it to start the download
+  let link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = typeSelect.value + "-diagram.svg";
+  link.click();
+
+  // free up the memory used by the file
+  URL.revokeObjectURL(link.href);
+}
+
 typeSelect.addEventListener("change", updateInputs);
 form.addEventListener("submit", handleGenerate);
+downloadButton.addEventListener("click", handleDownload);
 updateInputs();
